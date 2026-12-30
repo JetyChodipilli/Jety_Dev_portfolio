@@ -6,7 +6,6 @@ let current=0;
 const show=document.getElementById('show-image'),label=document.getElementById('show-title'),kind=document.getElementById('show-kind'),link=document.getElementById('show-link'),count=document.getElementById('count');
 function stepProject(delta){current=(current+delta+projects.length)%projects.length;const p=projects[current];show.src=p.image;show.alt=p.alt;label.textContent=p.title;kind.textContent=p.kind;link.href=p.href;count.textContent=String(current+1).padStart(2,'0')+' / '+String(projects.length).padStart(2,'0');show.classList.remove('switching');void show.offsetWidth;show.classList.add('switching')}
 document.getElementById('prev').addEventListener('click',()=>stepProject(-1));document.getElementById('next').addEventListener('click',()=>stepProject(1));
-const toggle=document.getElementById('motion-toggle');toggle.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('reduce-motion');toggle.setAttribute('aria-pressed',String(on));toggle.textContent=on?'Enable motion':'Reduce motion'});
 
 // Accessible horizontal project gallery, synchronized with an always-visible scrollbar.
 (() => {
@@ -23,7 +22,7 @@ const toggle=document.getElementById('motion-toggle');toggle.addEventListener('c
   let lastPosition = '';
   const maxScroll = () => Math.max(0, gallery.scrollWidth - gallery.clientWidth);
   const cardStep = () => cards.length > 1 ? Math.max(1, cards[1].offsetLeft - cards[0].offsetLeft) : gallery.clientWidth;
-  const scrollMode = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion') ? 'instant' : 'smooth';
+  const scrollMode = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
   const update = () => {
     const max = maxScroll();
     const ratio = max ? gallery.scrollLeft / max : 0;
@@ -77,3 +76,35 @@ const toggle=document.getElementById('motion-toggle');toggle.addEventListener('c
   scrollbar.classList.add('enabled');
   update();
 })();
+
+// Light perspective tilt is progressive enhancement; touch users retain the
+// default floating motion and system motion preferences remain respected.
+(() => {
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const art of document.querySelectorAll('.precision-art')) {
+    const reset = () => {
+      art.style.setProperty('--tilt-x', '0deg');
+      art.style.setProperty('--tilt-y', '0deg');
+    };
+    art.addEventListener('pointermove', e => {
+      if (!fine.matches || reduce.matches || e.pointerType === 'touch') return;
+      const rect = art.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = (e.clientX - rect.left) / rect.width - .5;
+      const y = (e.clientY - rect.top) / rect.height - .5;
+      art.style.setProperty('--tilt-x', (-y * 7).toFixed(2) + 'deg');
+      art.style.setProperty('--tilt-y', (x * 7).toFixed(2) + 'deg');
+    }, {passive:true});
+    art.addEventListener('pointerleave', reset, {passive:true});
+    art.addEventListener('pointercancel', reset, {passive:true});
+    if (reduce.addEventListener) reduce.addEventListener('change', reset);
+  }
+})();
+if ('IntersectionObserver' in window) {
+  const artObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.classList.toggle('art-in-view', entry.isIntersecting);
+  }, {rootMargin:'100px'});
+  document.querySelectorAll('.precision-art').forEach(art => artObserver.observe(art));
+  document.documentElement.classList.add('precision-observer');
+}
