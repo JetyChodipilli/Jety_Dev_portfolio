@@ -340,42 +340,35 @@
 @media(max-width:780px){.services .mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skills-grid .skill-ai{grid-template-columns:1fr;gap:0}.skills-grid .skill-ai .technology-tags{margin-top:14px}}
 @media(max-width:500px){.services,.evidence-section{width:calc(100% - 38px)}.services .mini-grid{gap:8px}.services .mini-grid article{padding:14px 11px}.evidence-grid{grid-template-columns:1fr;gap:10px}.metric-top{flex-wrap:wrap}.evidence-metric{padding:18px}.evidence-section{padding-top:63px}#experience .description-grid .experience-plain{padding:18px 16px}}
 
-/* Precision Studio: original four-artwork series; scoped to the affected sections. */
-.precision-art{position:relative;overflow:hidden;border-radius:15px;isolation:isolate;line-height:0}
-.precision-art img{display:block;width:100%;height:auto;aspect-ratio:840/595;object-fit:contain;transition:transform .78s cubic-bezier(.18,.8,.22,1);transform-origin:50% 55%}
-.precision-art::after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #8a9baa24;border-radius:inherit;z-index:1}
-#why .precision-vault{background:#e5e7e8;max-width:100%;border-radius:16px}
-#why .precision-vault img{aspect-ratio:840/595;object-fit:contain}
-#why .precision-vault:hover img{transform:scale(1.055)}
-.services .precision-orbit{width:min(440px,100%);margin:0 auto 24px;background:#e8eaec}
-.services .precision-orbit:hover img{transform:scale(1.045) rotate(.35deg)}
-.services h2 span{color:#888}
-.dark-panel .precision-engine{width:min(440px,100%);margin:22px auto 19px;background:#30363e;border:1px solid #7081952e;box-shadow:0 16px 45px #0004}
-.dark-panel .precision-engine img{width:100%;height:auto;max-height:none;margin:0;aspect-ratio:840/595;object-fit:contain}
-.dark-panel:hover .precision-engine img{transform:none}
-.dark-panel .precision-engine:hover img{transform:scale(1.055)}
-.final-contact .precision-contact{width:37%;flex:none;background:#e6e8ea;border-radius:13px}
-.final-contact .precision-contact img{width:100%;max-height:none;height:auto;aspect-ratio:840/595}
-.final-contact .precision-contact:hover img{transform:scale(1.05) translateY(-2px)}
-.js .services.visible>.precision-orbit,.js #contact.visible>.precision-contact{animation:quiet-rise .8s var(--ease) both}
-@media(max-width:780px){.final-contact .precision-contact{width:min(340px,100%)}}
-@media(max-width:500px){#why .precision-vault{max-width:min(350px,100%)}.services .precision-orbit{width:min(350px,100%);margin-bottom:20px}.dark-panel .precision-engine{margin:19px auto 16px}.final-contact .precision-contact{width:min(290px,100%)}}
-@media(prefers-reduced-motion:reduce){.precision-art img,.precision-art:hover img{transition:none!important;transform:none!important}.js .services.visible>.precision-orbit,.js #contact.visible>.precision-contact,.js .dark-panel.visible>.precision-engine{animation:none!important}}
 
-/* The illustrations gently breathe in view; hover adds perspective tilt.
-   Individual translate and transform channels keep entrance/hover motion independent. */
-.precision-art{perspective:850px;--tilt-x:0deg;--tilt-y:0deg;--art-float:3px}
-.precision-art img{transform:scale(1.02);transform-origin:center;backface-visibility:hidden}
+/* Carbon & Cobalt: transparent, original sculptural illustrations.
+   No baked studio background, rectangular overlay, border or fading mask. */
+.precision-art{position:relative;line-height:0;perspective:950px;--tilt-x:0deg;--tilt-y:0deg;--art-float:8px;background:none;overflow:visible;mask-image:none}
+.precision-art img{display:block;width:100%;height:auto;aspect-ratio:840/595;object-fit:contain;transform:scale(1);transform-origin:center;backface-visibility:hidden;filter:drop-shadow(0 10px 10px #172b421e);transition:transform .72s cubic-bezier(.18,.8,.22,1),filter .6s var(--ease)}
+#why .precision-vault{width:100%;max-width:370px;margin:auto}
+.services .precision-orbit{width:min(460px,100%);margin:0 auto 12px}
+.services h2 span{color:#888}
+.skills .precision-toolkit{width:min(390px,100%);margin:0 auto 8px;--art-float:7px}
+.dark-panel .precision-engine{width:min(435px,100%);margin:12px auto 7px}
+.dark-panel .precision-engine img{width:100%;height:auto;max-height:none;aspect-ratio:840/595;filter:drop-shadow(0 12px 14px #0008)}
+.dark-panel:hover .precision-engine img{transform:none}
+.final-contact .precision-contact{width:37%;flex:none;--art-float:7px}
+.final-contact .precision-contact img{width:100%;max-height:none;height:auto;aspect-ratio:840/595}
+.js .services.visible>.precision-orbit,.js .skills.visible>.precision-toolkit,.js #contact.visible>.precision-contact{animation:quiet-rise .8s var(--ease) both}
 .js .reveal.visible .precision-art img{animation:precision-breathe 6.8s ease-in-out infinite}
 .js .services.visible .precision-orbit img{animation-duration:7.6s;animation-delay:-2s}
+.js .skills.visible .precision-toolkit img{animation-duration:7s;animation-delay:-1.3s}
 .js .dark-panel.visible .precision-engine img{animation-duration:7.2s;animation-delay:-3s}
 .js #contact.visible .precision-contact img{animation-duration:6.4s;animation-delay:-1s}
 @keyframes precision-breathe{0%,100%{translate:0 0}50%{translate:0 calc(-1 * var(--art-float))}}
 @media(hover:hover) and (pointer:fine){
-  #why .precision-vault:hover img,.services .precision-orbit:hover img,.dark-panel .precision-engine:hover img,.final-contact .precision-contact:hover img{transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.065);transition-duration:.28s}
-  .precision-art:hover{box-shadow:0 15px 30px #152b3e14}
+  #why .precision-vault:hover img,.services .precision-orbit:hover img,.skills .precision-toolkit:hover img,.dark-panel .precision-engine:hover img,.final-contact .precision-contact:hover img{transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.075);transition-duration:.28s;filter:drop-shadow(0 18px 14px #172b422b)}
+  .dark-panel .precision-engine:hover img{filter:drop-shadow(0 18px 18px #0008)}
 }
+@media(max-width:780px){.final-contact .precision-contact{width:min(340px,100%)}}
+@media(max-width:500px){#why .precision-vault{max-width:min(320px,100%)}.services .precision-orbit{width:min(350px,100%);margin-bottom:10px}.skills .precision-toolkit{width:min(310px,100%)}.dark-panel .precision-engine{margin:12px auto 8px}.final-contact .precision-contact{width:min(290px,100%)}}
 @media(prefers-reduced-motion:reduce){
   .js .reveal.visible .precision-art img,.precision-art img,.precision-art:hover img{animation:none!important;transition:none!important;transform:none!important;translate:none!important}
+  .js .services.visible>.precision-orbit,.js .skills.visible>.precision-toolkit,.js #contact.visible>.precision-contact,.js .dark-panel.visible>.precision-engine{animation:none!important}
 }
 .precision-observer .precision-art:not(.art-in-view) img{animation-play-state:paused}
