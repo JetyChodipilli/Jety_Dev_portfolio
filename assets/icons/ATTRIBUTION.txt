@@ -1,0 +1,6 @@
+Technology logos sourced from Devicon v2.16.0:
+https://github.com/devicons/devicon/tree/v2.16.0/icons
+Devicon license included in LICENSE.txt. Brand marks belong to their respective owners.
+Icons represent the listed technologies, not affiliations or endorsements.
+OpenAI and Claude brand marks sourced from Simple Icons 14.0.0 (CC0 project; trademarks remain with their respective owners):
+https://github.com/simple-icons/simple-icons/tree/14.0.0/icons

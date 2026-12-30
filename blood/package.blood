@@ -1,0 +1,5 @@
+Package {
+    name: "cloud-art"
+    src: "src"
+    entry: "cloud_art.main"
+}
