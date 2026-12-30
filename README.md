@@ -18,7 +18,7 @@ Then visit `http://localhost:8080`.
 - Professional summary, description-led experience and four sourced evidence cards
 - Seven skills cards, locally bundled technology icons and individual hover highlights
 - Generative AI and agentic automation skills
-- Six detailed project case studies with a draggable horizontal scrollbar, arrow/keyboard navigation and responsive layouts
+- Five detailed, source-aligned project case studies with a draggable horizontal scrollbar, arrow/keyboard navigation and responsive layouts
 - Default-on animations respecting system motion preferences, FAQ, contact links and Cloudinary résumé link
 - Carbon & Cobalt: five original transparent Blender illustrations (secure kernel, distributed fabric, precision compute, developer workbench, signal contact), and procedural cloud artwork
 

@@ -1,7 +1,7 @@
 document.documentElement.classList.add('js');
 const reveals=document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}},{threshold:.075});reveals.forEach(x=>io.observe(x))}else reveals.forEach(x=>x.classList.add('visible'));
-const projects=[...document.querySelectorAll('.project')].map(p=>({title:p.querySelector('h3').textContent,kind:p.querySelector('p').textContent,image:p.querySelector('img').getAttribute('src'),alt:p.querySelector('img').alt,href:p.querySelector('a').href}));
+const projects=[...document.querySelectorAll('.project')].map(p=>({title:p.querySelector('h3').textContent,kind:p.dataset.showKind || p.querySelector('p').textContent,image:p.querySelector('img').getAttribute('src'),alt:p.querySelector('img').alt,href:p.querySelector('a').href}));
 let current=0;
 const show=document.getElementById('show-image'),label=document.getElementById('show-title'),kind=document.getElementById('show-kind'),link=document.getElementById('show-link'),count=document.getElementById('count');
 function stepProject(delta){current=(current+delta+projects.length)%projects.length;const p=projects[current];show.src=p.image;show.alt=p.alt;label.textContent=p.title;kind.textContent=p.kind;link.href=p.href;count.textContent=String(current+1).padStart(2,'0')+' / '+String(projects.length).padStart(2,'0');show.classList.remove('switching');void show.offsetWidth;show.classList.add('switching')}
